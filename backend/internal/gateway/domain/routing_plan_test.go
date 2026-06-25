@@ -409,7 +409,9 @@ func TestIsSensitiveHeader(t *testing.T) {
 		sensitive bool
 	}{
 		{name: "authorization", header: "Authorization", sensitive: true},
+		{name: "proxy authorization", header: "Proxy-Authorization", sensitive: true},
 		{name: "cookie", header: "Cookie", sensitive: true},
+		{name: "set cookie", header: "Set-Cookie", sensitive: true},
 		{name: "x api key", header: "X-Api-Key", sensitive: true},
 		{name: "provider api key", header: "OpenAI-API-Key", sensitive: true},
 		{name: "unseparated api key", header: "OpenAIApiKey", sensitive: true},
@@ -422,6 +424,9 @@ func TestIsSensitiveHeader(t *testing.T) {
 		{name: "session token", header: "Session-Token", sensitive: true},
 		{name: "credential substring", header: "X-Service-Credential", sensitive: true},
 		{name: "password substring", header: "X-User-Password", sensitive: true},
+		{name: "trimmed authorization", header: " Authorization ", sensitive: true},
+		{name: "empty", header: "", sensitive: false},
+		{name: "whitespace only", header: "   ", sensitive: false},
 		{name: "content type", header: "Content-Type", sensitive: false},
 		{name: "accept", header: "Accept", sensitive: false},
 	}
